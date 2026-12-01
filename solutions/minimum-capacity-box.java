@@ -1,0 +1,18 @@
+class Solution {
+    public int minimumIndex(int[] capacity, int itemSize) {
+        int minCap = Integer.MAX_VALUE;
+        for (int c : capacity) {
+            if (c >= itemSize) {
+                minCap = Math.min(minCap, c);
+            }
+        }
+
+        for (int i = 0; i < capacity.length; i++) {
+            if (capacity[i] == minCap) {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+}
